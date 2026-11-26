@@ -16,6 +16,7 @@
 const {lessons,agenda}=window.CURSO, app=document.getElementById('app');
 const tabNames=[['guia','Guía paso a paso'],['prompt','Prompts'],['recursos','Recursos'],['laboratorio','Laboratorio']];
 const kit='materiales/materiales-taller-zaragoza.zip', pb='descargas/Playbook-IA-Inspeccion-Medica.pdf';
+const presentationVideo='assets/presentacion-del-taller.mp4';
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon=name=>`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg[name]||''}</svg>`;
 const image=(name,alt='',attributes='')=>`<img src="assets/${e(name)}.webp" alt="${e(alt)}" ${attributes}>`;
@@ -37,7 +38,12 @@ function home(){
  const start=lessons.find(l=>l.id===last)||lessons[0];
  return `<div class="wrap home"><section class="hero">
  <div class="hero-copy"><h1>IA aplicada a la <span>inspección médica</span></h1><p>Cinco prácticas para investigar, contrastar y preparar el trabajo con IA, sin delegar el criterio profesional.</p><div class="calendar">${icon('calendar')} Lunes 30 de noviembre · Zaragoza</div><div class="hero-actions">${btn(last?'Continuar el curso':'Empezar el curso',href(start),'lime')}</div></div>
- <div class="hero-picture">${image('hero',picAlt.hero,'fetchpriority="high"')}</div></section>
+ <div class="hero-picture">
+  <video controls playsinline preload="none" poster="assets/hero.webp" width="1920" height="1080" aria-label="Presentación del taller">
+   <source src="${presentationVideo}" type="video/mp4">
+   <a href="${presentationVideo}">Ver la presentación del taller</a>
+  </video>
+ </div></section>
  <div class="overview-meta"><span>5 dinámicas · 3 horas de taller · Traiga su portátil</span><div class="sponsors"><span>Con el patrocinio de</span><img src="assets/patrocinio.png" alt="Daiichi Sankyo y Novo Nordisk"></div></div>
  <div class="section-head"><h2>Contenido del curso</h2><p>Seleccione una dinámica y abra su guía, prompts y recursos.</p></div>
  <div class="module-grid">${lessons.map((l,i)=>`<a class="module-card" href="${href(l)}">${image(l.id,'','loading="lazy"')}<div class="module-card-body"><span class="module-number">Dinámica 0${i+1}</span><h3>${e(l.short)}</h3><span class="when">${e(l.times)}</span><p class="module-summary">${e(l.title)}</p><span class="card-end">${done.has(l.id)?'Completada':'Ver dinámica'} ${icon(done.has(l.id)?'check':'arrow')}</span></div></a>`).join('')}</div>

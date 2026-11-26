@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Preparador de expedientes · Taller Zaragoza</title>
+<style>
+:root{color-scheme:light;font:17px/1.6 system-ui,sans-serif;color:#142338;background:#eff4f7}*{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:clamp(18px,5vw,55px)}header{border-left:5px solid #167269;padding-left:22px;margin-bottom:26px}h1{font-size:clamp(30px,5vw,48px);line-height:1.06;margin:.15em 0}.kicker{color:#186159;font-size:.81rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}p{margin:.55em 0}section{padding:20px;margin:16px 0;border:1px solid #c8d9e1;border-radius:14px;background:#fff}h2{margin:0 0 .5em}details{margin-top:15px}textarea{width:100%;min-height:160px;resize:vertical;padding:12px;font:14px/1.4 ui-monospace,monospace;border:1px solid #7b9099;border-radius:8px}button,input{font:inherit}button{padding:.55em .9em;border-radius:8px;border:1px solid #32666a;background:#fff;color:#174747;cursor:pointer;font-weight:700}button.primary{background:#145950;color:#fff}button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #0c59a9;outline-offset:3px}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.results{display:grid;grid-template-columns:38fr 62fr;gap:14px}.results[hidden]{display:none}li{margin:.35em 0;overflow-wrap:anywhere}.badge{display:inline-block;font-size:.86rem;font-weight:700;background:#f9ebd6;color:#613a04;padding:3px 10px;border-radius:1em}#status{min-height:1.6em;color:#233c58}.muted{color:#42586d}code{font-size:.95em}footer{font-size:.9rem;color:#42586d}@media(max-width:730px){.results{grid-template-columns:1fr}}@media print{.input,footer{display:none}body{background:#fff}}
+</style>
+</head>
+<body><main>
+<header><div class="kicker">Taller Zaragoza · 04 Vibe coding</div><h1>Preparador de expedientes</h1><p>Ordene los hitos y compruebe qué falta, sin editar el expediente.</p><p class="muted">Ejercicio sintético. Sin conexión, sin almacenamiento y sin decisiones administrativas.</p></header>
+<section class="input" aria-labelledby="entrada"><h2 id="entrada">1. Introducir el caso</h2><div class="actions">
+<button type="button" id="sample">Cargar ejemplo</button>
+<label for="file">O elija un JSON local:</label><input id="file" type="file" accept=".json,application/json">
+</div><details id="editor"><summary>Ver o editar el JSON de práctica</summary>
+<label for="raw">Datos sintéticos en formato JSON</label><textarea id="raw" spellcheck="false"></textarea></details>
+<div class="actions"><button type="button" class="primary" id="check">Comprobar</button><button type="button" id="clear">Limpiar</button></div>
+<p id="status" role="status" aria-live="polite"></p></section>
+<div class="results" id="results" hidden><section><h2>2. Alertas <span id="count" class="badge"></span></h2><ul id="alerts"></ul><button type="button" id="export" disabled>Descargar resumen de texto</button></section>
+<section><h2>3. Cronología</h2><p class="muted">La vista se ordena por fecha. No cambia los datos de entrada.</p><ol id="line"></ol></section></div>
+<footer>La revisión humana es obligatoria. No introduzca un expediente de verdad.</footer>
+</main>
+<script id="sampleData" type="application/json">{
+  "referencia": "FORMACIÓN-04",
+  "hitos": [
+    {
+      "fecha": "2026-11-12",
+      "tipo": "Solicitud",
+      "resumen": "Se recibe una solicitud de derivación de la Unidad Ejemplo.",
+      "fuente": "D1"
+    },
+    {
+      "fecha": "2026-11-10",
+      "tipo": "Resolución anotada",
+      "resumen": "Fecha introducida en el registro ficticio.",
+      "fuente": "D2"
+    },
+    {
+      "fecha": "2026-11-17",
+      "tipo": "Revisión de documentación",
+      "resumen": "Se solicita una comprobación adicional.",
+      "fuente": "D1"
+    },
+    {
+      "fecha": "2026-11-17",
+      "tipo": "Revisión de documentación",
+      "resumen": "Se solicita una comprobación adicional.",
+      "fuente": "D1"
+    }
+  ],
+  "documentos": [
+    {
+      "id": "D1",
+      "nombre": "Solicitud de derivación simulada",
+      "estado": "presente"
+    },
+    {
+      "id": "D2",
+      "nombre": "Extracto del registro de movimientos",
+      "estado": "presente"
+    },
+    {
+      "id": "D3",
+      "nombre": "Informe de justificación",
+      "estado": "falta"
+    }
+  ]
+}</script>
+<script id="logic">
+"use strict";
+function validDate(s){
+ if(typeof s!=="string"||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(s))return false;
+ const value=new Date(s+"T00:00:00Z");
+ return Number.isFinite(value.getTime())&&value.toISOString().slice(0,10)===s;
+}
+function analyze(item){
+ const nonempty=x=>typeof x==="string"&&x.trim().length>0&&x.length<=2500;
+ if(!item||!nonempty(item.referencia)||!Array.isArray(item.hitos)||!Array.isArray(item.documentos)||item.hitos.length>500||item.documentos.length>500)
+  throw new Error("Formato esperado: referencia, lista de hitos y lista de documentos (máximo 500 en cada lista).");
+ const alerts=[], docs=new Map(), seen=new Set(), chronology=[];
+ const add=(code,message)=>alerts.push({code,message});
+ for(const x of item.documentos){
+  if(!x||!nonempty(x.id)||!nonempty(x.nombre)||!["presente","falta"].includes(x.estado))throw new Error("Cada documento necesita id, nombre y estado presente o falta.");
+  if(docs.has(x.id)){add("documento_repetido","ID documental repetido: "+x.id+".");continue}
+  docs.set(x.id,x);
+  if(x.estado==="falta")add("documento_ausente","Falta "+x.id+": "+x.nombre+".");
+ }
+ for(const [index,x] of item.hitos.entries()){
+  if(!x||!nonempty(x.tipo)||!nonempty(x.resumen)||!nonempty(x.fuente)||typeof x.fecha!=="string"||x.fecha.length>40)throw new Error("Cada hito necesita fecha, tipo, resumen y fuente.");
+  const key=JSON.stringify([x.fecha,x.tipo,x.resumen,x.fuente]);
+  if(seen.has(key))add("hito_repetido","Hito exactamente duplicado en la fila "+(index+1)+": "+x.tipo+".");
+  seen.add(key);
+  const valid=validDate(x.fecha);
+  if(!valid)add("fecha_invalida","Fecha inválida en la fila "+(index+1)+": "+x.fecha+".");
+  if(!docs.has(x.fuente))add("sin_fuente","La fuente "+x.fuente+" de la fila "+(index+1)+" no figura en el índice.");
+  else if(docs.get(x.fuente).estado==="falta")add("fuente_no_disponible","La fila "+(index+1)+" cita un documento ausente: "+x.fuente+".");
+  chronology.push({...x,index,valid});
+ }
+ const byDate=(a,b)=>a.fecha===b.fecha?a.index-b.index:a.fecha<b.fecha?-1:1;
+ const beg=chronology.filter(x=>x.valid&&x.tipo.trim().toLowerCase()==="solicitud").sort(byDate)[0];
+ for(const row of chronology.filter(x=>x.valid&&["resolución","resolución anotada"].includes(x.tipo.trim().toLowerCase()))){
+  if(beg&&row.fecha<beg.fecha)add("orden_incoherente","Resolución en "+row.fecha+" anterior a la primera solicitud ("+beg.fecha+").");
+ }
+ chronology.sort((a,b)=>a.valid===b.valid?(a.valid?byDate(a,b):a.index-b.index):a.valid?-1:1);
+ return {referencia:item.referencia,alerts,chronology};
+}
+function report(data){
+ const l=["Resumen de control documental · ejercicio sintético",data.referencia,"","Alertas ("+data.alerts.length+")"];
+ l.push(...(data.alerts.length?data.alerts.map(x=>"- "+x.message):["Sin alertas con las reglas de este ejercicio."]));
+ l.push("","Cronología",...data.chronology.map(x=>x.fecha+" · "+x.tipo+" · "+x.resumen+" ["+x.fuente+"]"),"","Revisión humana pendiente. No es una resolución.");
+ return l.join("\n");
+}
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id); let last=null; let inputRevision=0;
+function wipe(message){
+ last=null;$("results").hidden=true;$("export").disabled=true;$("status").textContent=message||"";
+}
+function resultList(target,entries){
+ target.replaceChildren(...entries.map(text=>{const li=document.createElement("li");li.textContent=text;return li}));
+}
+$("sample").addEventListener("click",()=>{
+ inputRevision++;$("file").value="";$("raw").value=$("sampleData").textContent.trim();$("editor").open=true;wipe("Ejemplo cargado. Pulse Comprobar.");
+});
+$("clear").addEventListener("click",()=>{
+ inputRevision++;$("file").value="";$("raw").value="";wipe("Entrada y resultado eliminados.");
+});
+$("raw").addEventListener("input",()=>{inputRevision++;wipe("Cambios pendientes de comprobar.");});
+$("file").addEventListener("change", async()=>{
+ const myRevision=++inputRevision;const f=$("file").files[0];if(!f)return;
+ if(f.size>500000){$("raw").value="";wipe("El archivo supera 500 kB.");return;}
+ try{const text=await f.text();if(myRevision!==inputRevision)return;$("raw").value=text;$("editor").open=true;wipe("JSON local cargado. Pulse Comprobar.");}
+ catch{if(myRevision===inputRevision){$("raw").value="";wipe("No se ha podido leer ese archivo.");}}
+});
+$("check").addEventListener("click",()=>{
+ wipe();
+ try{
+   const raw=$("raw").value.trim();if(!raw||raw.length>500000)throw new Error("Cargue o pegue un JSON de hasta 500 kB.");
+   const data=analyze(JSON.parse(raw));
+   last=data;
+   $("count").textContent=String(data.alerts.length);
+   resultList($("alerts"),data.alerts.length?data.alerts.map(x=>x.message):["Sin alertas con las reglas de este ejercicio."]);
+   resultList($("line"),data.chronology.map(x=>(x.valid?x.fecha:"Fecha no válida")+" · "+x.tipo+" · "+x.resumen+" ["+x.fuente+"]"));
+   $("status").textContent=data.referencia+": "+data.alerts.length+" alertas; "+data.chronology.length+" hitos.";
+   $("results").hidden=false;$("export").disabled=false;
+ }catch(error){wipe(error instanceof SyntaxError?"El texto no es un JSON válido.":error.message)}
+});
+$("export").addEventListener("click",()=>{
+ if(!last)return;
+ const url=URL.createObjectURL(new Blob([report(last)],{type:"text/plain;charset=utf-8"}));
+ const link=document.createElement("a");link.href=url;link.download="Resumen de control documental.txt";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+</script></body></html>

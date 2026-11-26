@@ -1,0 +1,11 @@
+# Fuentes iniciales · verificación documental 26/11/2026
+**Ficha docente en paráfrasis, no PDF oficial.** Los originales están en los enlaces. Si no hay conexión, use estas fichas para simular la revisión, no para tomar decisiones reales.
+
+- [BOE · RD 625/2014, arts. 2, 4 y 6](https://www.boe.es/buscar/act.php?id=BOE-A-2014-7684). Regula la gestión de los primeros 365 días; aborda partes y control, y distingue la propuesta de alta de la mutua, en contingencia común, del alta médica.
+- [BOE · LGSS, arts. 169 y 170](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a170). Distingue la definición/duración legal del proceso y las competencias de gestión y control. No es una guía de rehabilitación.
+- [BOE · Convenio Aragón–INSS 2025–2028, anexo I](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-1202). Plan de actuaciones para modernizar y mejorar gestión y control de IT en Aragón; orienta a entender la coordinación, no altera la ley ni determina una resolución individual.
+- [Seguridad Social · Manual de tiempos óptimos de IT, 4.ª ed., §5](https://www.seg-social.es/wps/wcm/connect/wss/d24cc76a-e1f4-49b6-b36f-fb8fc00a32a7/Manual%2BTiempos%2B%C3%93ptimos%2BIT_Castellano_v4.0_%2BAccesibilidad.pdf?CVID=&MOD=AJPERES). Referencia técnica para orientar, no calendario obligatorio. Contraste las variables de corrección descritas en el manual y sus límites.
+- [ESC · Guía 2023 de síndrome coronario agudo](https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/acute-coronary-syndromes/) y [mensajes esenciales (PDF)](https://www.escardio.org/static-file/Escardio/Guidelines/Products/Slide%20sets/2023%20Gls/Essential%20Messages_2023%20ACS.pdf). La rehabilitación cardiaca forma parte de la prevención secundaria. Esta guía clínica no individualiza la duración de IT ni resuelve compatibilidad con un puesto concreto.
+- [Google · Ayuda de Deep Research](https://support.google.com/gemini/answer/15719111?hl=es). Orientación de uso, no evidencia del caso.
+
+**PDF originales en el BOE:** [RD 625/2014 consolidado](https://www.boe.es/buscar/pdf/2014/BOE-A-2014-7684-consolidado.pdf), [LGSS consolidada](https://www.boe.es/buscar/pdf/2015/BOE-A-2015-11724-consolidado.pdf) y [convenio Aragón–INSS](https://www.boe.es/boe/dias/2025/01/23/pdfs/BOE-A-2025-1202.pdf).

@@ -1,0 +1,19 @@
+FUENTES ORIGINALES · TALLER DE INSPECCIÓN MÉDICA
+Abra un cuaderno y añada cada enlace como fuente independiente. No cargue este TXT como sustituto de las webs: es solo una lista. Si su organización no autoriza NotebookLM, contraste las fuentes directamente en el navegador.
+
+1. BOE · RD 625/2014 (PDF consolidado; arts. 5 a 7)
+https://www.boe.es/buscar/pdf/2014/BOE-A-2014-7684-consolidado.pdf
+
+2. BOE · Ley General de la Seguridad Social (art. 170)
+https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a170
+
+3. BOE · Convenio Aragón–INSS 2025–2028 (PDF original; anexo I)
+https://www.boe.es/boe/dias/2025/01/23/pdfs/BOE-A-2025-1202.pdf
+
+4. Seguridad Social · Guía de prestaciones (PDF original; páginas impresas 6–7)
+https://www.seg-social.es/wps/wcm/connect/wss/cddd967b-a73e-45f5-bd94-5df37670ad0d/PUB042_Castellano_6.pdf?MOD=AJPERES
+
+5. Seguridad Social · C-226, comunicación sobre el día 365 (PDF original)
+https://www.seg-social.es/wps/wcm/connect/wss/6e335daa-6695-4c03-873b-a88696fd9e9d/C-226_Castellano_2.pdf?MOD=AJPERES
+
+Añada también «expedientes-simulados.txt» y «nota-ficticia-para-contraste.txt». Compare respuestas con citas. Los PDF llamados «extracto» son material docente y no archivos oficiales originales. La nota ficticia contiene errores deliberados. No suba datos reales.

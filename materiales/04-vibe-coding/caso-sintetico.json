@@ -1,0 +1,46 @@
+{
+  "referencia": "FORMACIÓN-04",
+  "hitos": [
+    {
+      "fecha": "2026-11-12",
+      "tipo": "Solicitud",
+      "resumen": "Se recibe una solicitud de derivación de la Unidad Ejemplo.",
+      "fuente": "D1"
+    },
+    {
+      "fecha": "2026-11-10",
+      "tipo": "Resolución anotada",
+      "resumen": "Fecha introducida en el registro ficticio.",
+      "fuente": "D2"
+    },
+    {
+      "fecha": "2026-11-17",
+      "tipo": "Revisión de documentación",
+      "resumen": "Se solicita una comprobación adicional.",
+      "fuente": "D1"
+    },
+    {
+      "fecha": "2026-11-17",
+      "tipo": "Revisión de documentación",
+      "resumen": "Se solicita una comprobación adicional.",
+      "fuente": "D1"
+    }
+  ],
+  "documentos": [
+    {
+      "id": "D1",
+      "nombre": "Solicitud de derivación simulada",
+      "estado": "presente"
+    },
+    {
+      "id": "D2",
+      "nombre": "Extracto del registro de movimientos",
+      "estado": "presente"
+    },
+    {
+      "id": "D3",
+      "nombre": "Informe de justificación",
+      "estado": "falta"
+    }
+  ]
+}

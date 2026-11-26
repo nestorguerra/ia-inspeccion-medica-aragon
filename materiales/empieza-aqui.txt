@@ -1,0 +1,11 @@
+MATERIALES PARA PARTICIPANTES · INSPECCIÓN MÉDICA · ZARAGOZA
+30 de noviembre de 2026
+
+1. Abra programa-taller.txt para consultar el horario.
+2. Entre en la carpeta de la dinámica. En cada una encontrará una guía, el prompt y los recursos necesarios.
+3. Use herramientas autorizadas por su organización. No introduzca casos reales, ni información clínica o personal, ni credenciales.
+4. Las fuentes originales de NotebookLM se importan por separado desde sus URL. Los PDF de apoyo que se indican como extractos no son documentos oficiales originales.
+5. El laboratorio y la plantilla HTML pueden abrirse desde su equipo con un navegador. Para usarlos sin conexión, descárguelos y descomprima primero la carpeta.
+6. Estos ejercicios no resuelven expedientes ni sustituyen el criterio profesional.
+
+Se han excluido las soluciones docentes y la documentación interna. Identificadores, correos de ensayo, agendas y expedientes del kit son ficticios.

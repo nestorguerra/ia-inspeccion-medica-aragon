@@ -1,0 +1,13 @@
+TALLER DE IA PARA INSPECCIÓN MÉDICA · ZARAGOZA
+30 de noviembre de 2026 · INNSiDE Zaragoza · Hora peninsular
+
+16:00–16:20 · Introducción: seguridad, verificación y límites de la IA
+16:20–16:50 · 01 · Deep Research: evidencia y retorno a la actividad
+16:50–17:15 · 02 · NotebookLM: incapacidad temporal y competencias
+17:15–17:40 · 03 · Agente: preparar una visita de inspección
+17:40–17:50 · Pausa
+17:50–18:20 · 04 · Vibe coding: preparador documental local
+18:20–18:45 · 05 · Imagen: explicar qué autoriza cada trámite
+18:45–19:00 · Cierre: comprobaciones y transferencia a otros casos
+
+Programa de prácticas del taller. Para todos los ejercicios use únicamente las entradas ficticias proporcionadas y las fuentes de acceso público.

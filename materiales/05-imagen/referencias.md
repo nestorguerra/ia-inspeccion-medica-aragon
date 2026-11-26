@@ -1,0 +1,7 @@
+# Fuentes oficiales y ficha de lectura sin conexión
+
+Consultadas el 26/11/2026. El resumen es didáctico y no sustituye la fuente.
+
+1. [Gobierno de Aragón · Autorización de centros y servicios sanitarios, trámite 174](https://www.aragon.es/tramitador/-/tramite/autorizacion-centros-servicios-sanitarios?refererPlid=26096654). Apartado «Detalles del trámite». Distingue instalación y funcionamiento: cuando procede instalación, tras las obras debe gestionarse funcionamiento, que es lo que permite iniciar y desarrollar la actividad sanitaria.
+2. [BOA · Decreto 106/2004, Reglamento, artículos 3.f, 3.g y 4](https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?BASE=BOLE&CMD=VERDOC&DOCN=000087150&SEC=BUSQUEDA_AVANZADA). [PDF original del BOA](https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=374353603737&type=pdf). El art. 3.f describe la autorización de instalación para nuevos centros y servicios que implican nueva obra o alteraciones sustanciales. El 3.g exige autorización de funcionamiento antes de iniciar actividad sanitaria y la vincula al centro y a los servicios de su oferta. El 4.2 excluye de autorización de instalación determinadas consultas: no generalice el itinerario de dos etapas a todos los supuestos.
+3. [BOA · Orden SAN/1017/2023, requisitos técnicos complementarios](https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?BASE=BOLE&CMD=VERDOC&DOCN=007935023&SEC=BUSQUEDA_AVANZADA&SEPARADOR=). Ampliación opcional, no necesaria para resolver el caso.

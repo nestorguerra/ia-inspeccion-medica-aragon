@@ -1,0 +1,5 @@
+PROMPT 1
+Utilice solo las fuentes seleccionadas. Para el caso B1 y el caso B2, devuelva una tabla de cinco columnas: hito, quién puede actuar, actuación prevista por la norma, a quién se traslada, artículo exacto. Distinga propuesta de alta, alta y prórroga. Si una afirmación solo aparece en el escenario o en la nota trampa, indíquelo y no la trate como norma. Compare expresamente con el RD 625/2014 art. 6 y la LGSS art. 170. Distinga el convenio Aragón–INSS de las atribuciones legales. Cite cada fila. No resuelva ningún expediente ni invente plazos.
+
+PROMPT 2
+Después de deseleccionar la nota trampa, formule tres frases verificables: qué puede hacer la mutua en B1; qué puede hacer si no se resuelve y notifica su propuesta en el plazo del artículo 6; y qué significa en B2 el agotamiento de los 365 días sin alta. Cite norma y apartado de cada frase. Atención: no confunda el plazo del artículo 6.3 con la disconformidad regulada en el artículo 170.3 LGSS. Indique si falta una fuente que impida contestar. No ejecute ni proponga resoluciones.

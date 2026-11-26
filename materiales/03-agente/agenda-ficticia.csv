@@ -1,0 +1,8 @@
+ID,Persona,Inicio,Cierre,Estado,Evento
+AG-1,Inspectora titular,2026-12-02 09:30,2026-12-02 11:00,Ocupado,Comite interno
+AG-2,Inspectora titular,2026-12-03 09:00,2026-12-03 11:20,Ocupado,Revision documental
+AG-3,Tecnico de apoyo,2026-12-03 09:30,2026-12-03 12:00,Ocupado,Visita previa
+AG-4,Inspectora titular,2026-12-04 08:30,2026-12-04 09:30,Ocupado,Reunion de equipo
+AG-5,Tecnico de apoyo,2026-12-04 08:30,2026-12-04 09:40,Ocupado,Preparacion de informes
+AG-6,Inspectora titular,2026-12-04 12:10,2026-12-04 12:55,Ocupado,Reunion presencial en base
+AG-7,Tecnico de apoyo,2026-12-04 12:15,2026-12-04 13:00,Ocupado,Comite presencial en base

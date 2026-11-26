@@ -1,0 +1,25 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>[Mensaje principal: ¿puede abrir la clínica?]</title>
+    <style>
+    *{box-sizing:border-box} body{margin:0;background:#e4efef;font:17px/1.5 system-ui,sans-serif;color:#0d3841}.tool{max-width:1080px;margin:24px auto 0;padding:0 18px}.tool p{font-size:.88rem}button,input{font:inherit}button{background:#103942;color:white;border:0;border-radius:6px;padding:.65em 1em;cursor:pointer}label{display:block;margin-bottom:.4em}main{max-width:1080px;margin:24px auto;padding:clamp(20px,5vw,52px);background:#fffdf6;border-top:13px solid #135b67;box-shadow:0 14px 40px #0d384125}
+    .tag,.index{font-weight:700;letter-spacing:.09em;font-size:.79rem}.tag{color:#0b5560;margin:0}h1{margin:.22em 0;line-height:1.08;letter-spacing:-.035em;font-size:clamp(32px,5vw,60px)}.sub{font-size:clamp(18px,3vw,31px);margin:0 0 1em;font-weight:700;color:#7a2e20}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{min-width:0;background:#edf5f3;border:1px solid #bfd2cc;border-radius:12px;padding:20px 17px}.card:nth-child(3){background:#fbe9e2;border-color:#e5b4a2}.ico{font-size:1.9em;display:block}.index{margin:8px 0 4px}.card h2{font-size:1.15em;line-height:1.18;margin:.2em 0 .5em}.card p:last-child{margin:.4em 0 0}.sources{font-size:14px;margin:1.6em 0 0}a{color:#12525d}img{width:100%;max-height:175px;object-fit:contain;margin-bottom:12px}[contenteditable]{outline:1px dashed #56777d;border-radius:2px}[contenteditable]:focus{outline:2px solid #007183}
+    @media(max-width:640px){.cards{grid-template-columns:1fr}} @page{size:A4 landscape;margin:12mm} @media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white}.tool{display:none}main{margin:0;padding:22px;box-shadow:none}.cards{grid-template-columns:repeat(3,1fr)}h1{font-size:36pt}.sub{font-size:20pt}[contenteditable]{outline:none}img{max-height:110px}}
+    </style></head><body>
+    <div class="tool"><label>Ilustración opcional <input type="file" accept="image/png,image/jpeg,image/webp" id="imagen"></label><button type="button" onclick="window.print()">Imprimir / Guardar como PDF</button><p>Pulse sobre los recuadros con borde discontinuo para editarlos. Los cambios no se guardan al cerrar: imprima a PDF al terminar.</p></div>
+    <main><header><p class="tag">CASO SIMULADO · TALLER DE INSPECCIÓN SANITARIA</p>
+    <h1 contenteditable="plaintext-only" spellcheck="true" aria-label="Campo editable" tabindex="0">[Mensaje principal: ¿puede abrir la clínica?]</h1><p class="sub" contenteditable="plaintext-only" spellcheck="true" aria-label="Campo editable" tabindex="0">[Respuesta en una frase breve]</p></header>
+    <img id="ilustracion" alt="Ilustración complementaria del itinerario de autorización" hidden>
+    <div class="cards"><section class="card"><span class="ico" aria-hidden="true">▤</span><p class="index">PASO 01</p><h2 contenteditable="plaintext-only" spellcheck="true" aria-label="Campo editable" tabindex="0">[Qué se ha concedido]</h2><p contenteditable="plaintext-only" spellcheck="true" aria-label="Campo editable" tabindex="0">[Qué permite esta autorización y qué no]</p></section><section class="card"><span class="ico" aria-hidden="true">◎</span><p class="index">PASO 02</p><h2 contenteditable="plaintext-only" spellcheck="true" aria-label="Campo editable" tabindex="0">[Qué se ha solicitado]</h2><p contenteditable="plaintext-only" spellcheck="true" aria-label="Campo editable" tabindex="0">[Qué acredita el justificante]</p></section><section class="card"><span class="ico" aria-hidden="true">▣</span><p class="index">PASO 03</p><h2 contenteditable="plaintext-only" spellcheck="true" aria-label="Campo editable" tabindex="0">[Qué queda pendiente]</h2><p contenteditable="plaintext-only" spellcheck="true" aria-label="Campo editable" tabindex="0">[Acción que debe realizar el centro]</p></section></div>
+    <p class="sources">Fuentes:
+    <a href="https://www.aragon.es/tramitador/-/tramite/autorizacion-centros-servicios-sanitarios?refererPlid=26096654">Gobierno de Aragón, trámite 174</a> ·
+    <a href="https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?BASE=BOLE&amp;CMD=VERDOC&amp;DOCN=000087150&amp;SEC=BUSQUEDA_AVANZADA">Decreto 106/2004, art. 3.f–g</a>.
+    </p></main><script>
+    document.getElementById('imagen').addEventListener('change', function () {
+      const file = this.files[0];
+      if (!file || !['image/png','image/jpeg','image/webp'].includes(file.type)) return;
+      const picture = document.getElementById('ilustracion');
+      if (picture.dataset.url) URL.revokeObjectURL(picture.dataset.url);
+      picture.dataset.url = URL.createObjectURL(file);
+      picture.src = picture.dataset.url;
+      picture.hidden = false;
+    });
+    </script></body></html>

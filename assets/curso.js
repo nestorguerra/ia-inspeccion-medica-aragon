@@ -399,7 +399,6 @@
           <h2>Contenido del curso</h2>
           <p>Seleccione una dinámica para abrir su guía interactiva, prompts listos para copiar y recursos.</p>
         </div>
-        <div class="safety-chip">${icon('shield')}<span>Casos 100% ficticios · Sin datos reales</span></div>
       </div>
 
       <div class="module-grid">

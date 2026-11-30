@@ -1,5 +1,5 @@
 # Fuentes iniciales · verificación documental 26/11/2026
-**Ficha docente en paráfrasis, no PDF oficial.** Los originales están en los enlaces. Si no hay conexión, use estas fichas para simular la revisión, no para tomar decisiones reales.
+**Ficha docente en paráfrasis, no PDF oficial.** Los originales están en los enlaces. Si no hay conexión, use estas fichas para hacer la revisión del taller.
 
 - [BOE · RD 625/2014, arts. 2, 4 y 6](https://www.boe.es/buscar/act.php?id=BOE-A-2014-7684). Regula la gestión de los primeros 365 días; aborda partes y control, y distingue la propuesta de alta de la mutua, en contingencia común, del alta médica.
 - [BOE · LGSS, arts. 169 y 170](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a170). Distingue la definición/duración legal del proceso y las competencias de gestión y control. No es una guía de rehabilitación.

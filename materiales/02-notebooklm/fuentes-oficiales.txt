@@ -16,4 +16,4 @@ https://www.seg-social.es/wps/wcm/connect/wss/cddd967b-a73e-45f5-bd94-5df37670ad
 5. Seguridad Social · C-226, comunicación sobre el día 365 (PDF original)
 https://www.seg-social.es/wps/wcm/connect/wss/6e335daa-6695-4c03-873b-a88696fd9e9d/C-226_Castellano_2.pdf?MOD=AJPERES
 
-Añada también «expedientes-simulados.txt» y «nota-ficticia-para-contraste.txt». Compare respuestas con citas. Los PDF llamados «extracto» son material docente y no archivos oficiales originales. La nota ficticia contiene errores deliberados. No suba datos reales.
+Añada también «expedientes-it.txt» y «nota-interna.txt». Compare respuestas con citas. Los PDF llamados «extracto» son material docente y no archivos oficiales originales. Contraste las afirmaciones de la nota interna con la normativa. Use únicamente los archivos del taller.

@@ -8,4 +8,4 @@ Texto que se incorpora a mano después de contrastar las fuentes:
 - **1 · Instalación concedida:** permite ejecutar el proyecto de instalación en este supuesto; no habilita para iniciar la actividad sanitaria.
 - **2 · Funcionamiento solicitado:** presentar la solicitud no equivale a obtener la autorización.
 - **3 · Apertura pendiente:** esperar a que se conceda la autorización de funcionamiento antes de atender.
-- **Pie:** Caso simulado · Gobierno de Aragón, trámite 174 · Decreto 106/2004, art. 3.f–g.
+- **Pie:** Gobierno de Aragón, trámite 174 · Decreto 106/2004, art. 3.f–g.

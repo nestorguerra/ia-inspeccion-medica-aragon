@@ -10,7 +10,7 @@
     {
       "fecha": "2026-11-10",
       "tipo": "Resolución anotada",
-      "resumen": "Fecha introducida en el registro ficticio.",
+      "resumen": "Fecha introducida en el registro.",
       "fuente": "D2"
     },
     {
@@ -29,7 +29,7 @@
   "documentos": [
     {
       "id": "D1",
-      "nombre": "Solicitud de derivación simulada",
+      "nombre": "Solicitud de derivación",
       "estado": "presente"
     },
     {

@@ -7,5 +7,3 @@ MATERIALES PARA PARTICIPANTES · INSPECCIÓN MÉDICA · ZARAGOZA
 4. Las fuentes originales de NotebookLM se importan por separado desde sus URL. Los PDF de apoyo que se indican como extractos no son documentos oficiales originales.
 5. El laboratorio y la plantilla HTML pueden abrirse desde su equipo con un navegador. Para usarlos sin conexión, descárguelos y descomprima primero la carpeta.
 6. Estos ejercicios no resuelven expedientes ni sustituyen el criterio profesional.
-
-Se han excluido las soluciones docentes y la documentación interna. Identificadores, correos de ensayo, agendas y expedientes del kit son ficticios.

@@ -9,12 +9,12 @@
 </style>
 </head>
 <body><main>
-<header><div class="kicker">Taller Zaragoza · 04 Vibe coding</div><h1>Preparador de expedientes</h1><p>Ordene los hitos y compruebe qué falta, sin editar el expediente.</p><p class="muted">Ejercicio sintético. Sin conexión, sin almacenamiento y sin decisiones administrativas.</p></header>
+<header><div class="kicker">Taller Zaragoza · 04 Vibe coding</div><h1>Preparador de expedientes</h1><p>Ordene los hitos y compruebe qué falta, sin editar el expediente.</p><p class="muted">Funciona sin conexión y sin guardar datos.</p></header>
 <section class="input" aria-labelledby="entrada"><h2 id="entrada">1. Introducir el caso</h2><div class="actions">
-<button type="button" id="sample">Cargar ejemplo</button>
+<button type="button" id="sample">Cargar expediente</button>
 <label for="file">O elija un JSON local:</label><input id="file" type="file" accept=".json,application/json">
 </div><details id="editor"><summary>Ver o editar el JSON de práctica</summary>
-<label for="raw">Datos sintéticos en formato JSON</label><textarea id="raw" spellcheck="false"></textarea></details>
+<label for="raw">Expediente en formato JSON</label><textarea id="raw" spellcheck="false"></textarea></details>
 <div class="actions"><button type="button" class="primary" id="check">Comprobar</button><button type="button" id="clear">Limpiar</button></div>
 <p id="status" role="status" aria-live="polite"></p></section>
 <div class="results" id="results" hidden><section><h2>2. Alertas <span id="count" class="badge"></span></h2><ul id="alerts"></ul><button type="button" id="export" disabled>Descargar resumen de texto</button></section>
@@ -33,7 +33,7 @@
     {
       "fecha": "2026-11-10",
       "tipo": "Resolución anotada",
-      "resumen": "Fecha introducida en el registro ficticio.",
+      "resumen": "Fecha introducida en el registro.",
       "fuente": "D2"
     },
     {
@@ -52,7 +52,7 @@
   "documentos": [
     {
       "id": "D1",
-      "nombre": "Solicitud de derivación simulada",
+      "nombre": "Solicitud de derivación",
       "estado": "presente"
     },
     {
@@ -106,7 +106,7 @@ function analyze(item){
  return {referencia:item.referencia,alerts,chronology};
 }
 function report(data){
- const l=["Resumen de control documental · ejercicio sintético",data.referencia,"","Alertas ("+data.alerts.length+")"];
+ const l=["Resumen de control documental",data.referencia,"","Alertas ("+data.alerts.length+")"];
  l.push(...(data.alerts.length?data.alerts.map(x=>"- "+x.message):["Sin alertas con las reglas de este ejercicio."]));
  l.push("","Cronología",...data.chronology.map(x=>x.fecha+" · "+x.tipo+" · "+x.resumen+" ["+x.fuente+"]"),"","Revisión humana pendiente. No es una resolución.");
  return l.join("\n");

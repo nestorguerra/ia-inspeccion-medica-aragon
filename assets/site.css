@@ -2876,7 +2876,7 @@ img, video {
     grid-template-columns: minmax(0, 1fr);
   }
   .hero-media {
-    min-height: 290px;
+    min-height: 0;
     aspect-ratio: 16 / 9;
   }
 

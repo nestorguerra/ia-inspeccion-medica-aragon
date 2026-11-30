@@ -37,13 +37,15 @@
 
   const kit = 'materiales/materiales-taller-zaragoza.zip';
   const pb = 'descargas/Playbook-IA-Inspeccion-Medica.pdf';
-  const presentationVideo = 'assets/presentacion-del-taller.mp4';
+  const presentationVideo = 'assets/presentacion-del-taller.mp4?v=20261130';
+  const researchCase = 'materiales/01-investigacion/caso-cardiovascular.txt';
+  const caseAttachmentHint = '[Adjunta caso-cardiovascular.txt o pega aquí su contenido]';
 
   const picAlt = {
     hero: 'Dos profesionales de inspección médica planifican el trabajo con vistas a Zaragoza.',
     research: 'Revisión de documentación clínica y normativa en una mesa de trabajo.',
     notebook: 'Documentación normativa y cuaderno de contraste de fuentes.',
-    agent: 'Profesional de inspección médica accediendo a un centro sanitario ficticio.',
+    agent: 'Profesional de inspección médica accediendo a un centro sanitario.',
     coding: 'Comprobación de una cronología de expedientes en un portátil.',
     imagen: 'Revisión de una infografía informativa en la recepción de un centro sanitario.'
   };
@@ -93,6 +95,7 @@
   // Persistent State (backward compatible with original localStorage schema)
   // =========================================================================
   const saveKey = 'zaragoza-inspeccion-medica-nov-2026';
+  const stepsVersion = 2;
   let done = new Set();
   let last = null;
   let stepsDone = {};
@@ -107,7 +110,7 @@
     if (lessons.some(l => l.id === v?.last)) {
       last = v.last;
     }
-    if (v?.steps && typeof v.steps === 'object') {
+    if (v?.stepsVersion === stepsVersion && v.steps && typeof v.steps === 'object') {
       for (const l of lessons) {
         if (Array.isArray(v.steps[l.id])) {
           stepsDone[l.id] = v.steps[l.id].filter(n => Number.isInteger(n) && n >= 0 && n < l.steps.length);
@@ -121,6 +124,7 @@
       localStorage.setItem(saveKey, JSON.stringify({
         done: [...done],
         last,
+        stepsVersion,
         steps: stepsDone
       }));
     } catch (_) {}
@@ -538,7 +542,7 @@
         id: 'general',
         eyebrow: 'Generales',
         title: 'Antes de empezar',
-        note: 'Los expedientes, correos y agendas son ficticios. No suba datos reales ni use sus cuentas de trabajo para probar los conectores.',
+        note: 'Use los archivos del taller y las herramientas autorizadas por su organización. Mantenga fuera los datos de pacientes y las cuentas corporativas.',
         link: null,
         files: generalFiles
       }
@@ -637,7 +641,7 @@
       </div>
       <div class="rail-safety">
         <strong>${icon('shield')} Regla de seguridad</strong>
-        Use únicamente los archivos simulados. No introduzca datos clínicos reales ni cuentas corporativas.
+        Usa los archivos del taller. Mantén fuera los datos de pacientes y las cuentas corporativas.
       </div>
     </aside>
     <details class="outline-mobile">
@@ -649,22 +653,21 @@
   function renderLessonTabContent(l, t) {
     const primaryTool = l.tools?.[0];
     const previewFiles = l.files.filter(([, , kind]) => isPreviewable(kind));
-    const primarySimFile = previewFiles[0];
 
     if (t === 'prompt') {
-      const hasCaseMerge = l.id === 'research' && l.files.some(([, u]) => u.endsWith('caso-simulado.txt'));
-      if (hasCaseMerge) fetchLocalFile('materiales/01-investigacion/caso-simulado.txt').catch(() => {});
+      const hasCaseMerge = l.id === 'research' && l.files.some(([, url]) => url === researchCase);
+      if (hasCaseMerge) fetchLocalFile(researchCase).catch(() => {});
 
       return `<div class="prompts-intro">
         <div>
           <h2>Prompts listos para copiar</h2>
-          <p class="source-note">Use siempre los archivos de simulación de esta dinámica, nunca datos reales.</p>
+          <p class="source-note">Copia el prompt y usa los adjuntos de Recursos.</p>
         </div>
         ${primaryTool ? `<a class="btn soft small" href="${e(primaryTool[1])}" target="_blank" rel="noopener noreferrer">${icon('external')}<span>Abrir ${e(primaryTool[0])}</span></a>` : ''}
       </div>
 
       ${previewFiles.length ? `<div class="sim-chips-bar">
-        <span class="sim-chips-label">Entradas de simulación rápidas:</span>
+        <span class="sim-chips-label">Archivos de la dinámica</span>
         ${previewFiles.slice(0, 4).map(([label, url, kind]) =>
           `<button type="button" class="sim-chip" data-preview-url="${e(url)}" data-preview-title="${e(label)}" data-preview-kind="${e(kind)}">${icon('eye')}<span>${e(label)}</span></button>`
         ).join('')}
@@ -709,7 +712,7 @@
 
         <section class="panel">
           <div class="panel-head">
-            <h2>Herramientas autorizadas</h2>
+            <h2>Herramientas</h2>
           </div>
           ${renderResourceList(l.tools)}
 
@@ -794,9 +797,9 @@
         <div class="quick-box">
           <h3>Accesos rápidos</h3>
           <div class="quick-actions-col">
-            <a class="btn small" href="${href(l, 'prompt')}"><span>Ir a los prompts (${l.prompts.length})</span>${icon('arrow')}</a>
-            ${primarySimFile ? `<button type="button" class="btn soft small" data-preview-url="${e(primarySimFile[1])}" data-preview-title="${e(primarySimFile[0])}" data-preview-kind="${e(primarySimFile[2])}"><span>Ver ${e(primarySimFile[0].toLowerCase())}</span>${icon('eye')}</button>` : ''}
             ${primaryTool ? `<a class="btn outline small" href="${e(primaryTool[1])}" target="_blank" rel="noopener noreferrer"><span>Abrir ${e(primaryTool[0])}</span>${icon('external')}</a>` : ''}
+            <a class="btn small" href="${href(l, 'prompt')}"><span>Ver los prompts</span>${icon('arrow')}</a>
+            <a class="btn soft small" href="${href(l, 'recursos')}"><span>Ver los archivos</span>${icon('file')}</a>
             ${l.lab ? `<a class="btn outline small" href="${href(l, 'laboratorio')}"><span>Abrir laboratorio</span>${icon('flask')}</a>` : ''}
           </div>
         </div>
@@ -1341,23 +1344,23 @@
       return;
     }
 
-    // 5. Copy prompt + simulated case (Dinámica 1)
+    // 5. Copy prompt + case (Dinámica 1)
     if (b.dataset.copyPromptWithCase !== undefined && route.lesson) {
       const p = route.lesson.prompts[Number(b.dataset.copyPromptWithCase)]?.[1]?.trim();
       if (!p) return;
       try {
-        const simText = (await fetchLocalFile('materiales/01-investigacion/caso-simulado.txt')).trim();
-        const merged = p.includes('[pegar 02 Caso SIMULADO.txt]')
-          ? p.replace(/\[pegar 02 Caso SIMULADO\.txt\]\.?/, `\n${simText}`)
-          : `${p}\n\n${simText}`;
+        const caseText = (await fetchLocalFile(researchCase)).trim();
+        const merged = p.includes(caseAttachmentHint)
+          ? p.replace(caseAttachmentHint, `\n${caseText}`)
+          : `${p}\n\n${caseText}`;
         if (await copyText(merged)) {
           flashCopiedButton(b, 'Prompt + caso copiados');
-          toast('Prompt completo con caso simulado copiado');
+          toast('Prompt y caso copiados');
         }
       } catch (_) {
         if (await copyText(p)) {
           flashCopiedButton(b, 'Prompt copiado');
-          toast('Prompt copiado (descarga el caso simulado aparte)');
+          toast('Prompt copiado. Descarga el caso en Recursos.');
         }
       }
       return;

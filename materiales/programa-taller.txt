@@ -10,4 +10,4 @@ TALLER DE IA PARA INSPECCIÓN MÉDICA · ZARAGOZA
 18:20–18:45 · 05 · Imagen: explicar qué autoriza cada trámite
 18:45–19:00 · Cierre: comprobaciones y transferencia a otros casos
 
-Programa de prácticas del taller. Para todos los ejercicios use únicamente las entradas ficticias proporcionadas y las fuentes de acceso público.
+Programa de prácticas del taller. Para todos los ejercicios use únicamente las archivos del taller y las fuentes de acceso público.

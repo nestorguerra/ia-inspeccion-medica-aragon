@@ -1,0 +1,4 @@
+# Logística y evidencias
+**LOG-1.** Origen: Base Zaragoza. Destino: Centro Sanitario Valdemora. Usa los tiempos de esta ficha para planificar. Ida: 25 min + 10 min de margen; llegada 10 min antes para registro. Regreso: 25 min + 10 min de margen. Todos los tramos en horario peninsular CET.
+**LOG-2.** La agenda exportada solo contiene ocupaciones conocidas. Un hueco sin entradas debe rotularse «sin conflicto en la agenda adjunta», no «disponibilidad confirmada».
+**LOG-3.** Antes de salida: encargo y acreditación de equipo; solicitud y resolución precedente si procede; plano vigente; responsable designado; inventario/identificación, documentación y evidencias de mantenimiento según alcance. Durante: contrastar sala, acceso y equipos con documentación; registrar lo observado en borrador de acta sin datos personales; elevar discrepancias para validación por inspectora. Después: dejar pendientes, evidencia y responsable; no emitir conclusiones ni sanciones.
